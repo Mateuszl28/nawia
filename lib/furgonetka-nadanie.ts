@@ -62,7 +62,7 @@ function paczka(z: Zamowienie) {
     height: Number(process.env.PACZKA_WYS || 10),
     depth: Number(process.env.PACZKA_GLEB || 15),
     weight: Number(process.env.PACZKA_WAGA || 0.5),
-    value: Math.max(1, Math.round(z.suma)), // zadeklarowana wartość (PLN)
+    value: Math.max(1, Math.round(z.suma - (z.rabat?.kwota ?? 0))), // zadeklarowana wartość (PLN)
     description: "Biżuteria",
   };
 }

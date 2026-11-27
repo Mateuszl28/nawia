@@ -8,6 +8,7 @@ import { OpcjeDostawy } from "@/components/shipping-options";
 import { FurgonetkaMapa } from "@/components/furgonetka-map";
 import { formatCena, formatCenaGr } from "@/lib/products";
 import { kosztDostawy, metoda as metodaInfo } from "@/lib/dostawa";
+import { kwotaRabatu, sprawdzKod, type KodRabatowy } from "@/lib/rabaty";
 
 type Pola = {
   imie: string;
@@ -40,9 +41,26 @@ export default function ZamowieniePage() {
   const [bledy, setBledy] = useState<Partial<Record<keyof Pola, string>>>({});
   const [wysylanie, setWysylanie] = useState(false);
   const [bladWysylki, setBladWysylki] = useState<string | null>(null);
+  const [kodWpisany, setKodWpisany] = useState("");
+  const [kod, setKod] = useState<KodRabatowy | null>(null);
+  const [bladKodu, setBladKodu] = useState<string | null>(null);
 
   const dostawa = kosztDostawy(metodaDostawy);
   const paczkomatem = metodaDostawy === "paczkomat";
+  const rabat = kod ? kwotaRabatu(suma, kod.procent) : 0;
+  const razem = Math.round((suma - rabat + dostawa) * 100) / 100;
+
+  function zastosujKod() {
+    if (!kodWpisany.trim()) return;
+    const w = sprawdzKod(kodWpisany);
+    if (w.ok) {
+      setKod(w.kod);
+      setBladKodu(null);
+    } else {
+      setKod(null);
+      setBladKodu(w.blad);
+    }
+  }
 
   if (gotowy && produktyZKoszyka.length === 0) {
     return (
@@ -119,6 +137,7 @@ export default function ZamowieniePage() {
           metodaDostawy,
           paczkomat: pola.paczkomat,
           paczkomatNazwa: pola.paczkomatNazwa,
+          kodRabatowy: kod?.kod ?? "",
           ulica: pola.ulica,
           kod: pola.kod,
           miasto: pola.miasto,
@@ -239,15 +258,80 @@ export default function ZamowieniePage() {
               <dt className="text-muted">Produkty</dt>
               <dd className="text-ink">{formatCena(suma)}</dd>
             </div>
+            {kod && (
+              <div className="flex justify-between">
+                <dt className="text-muted">
+                  Rabat {kod.kod} (−{kod.procent}%)
+                </dt>
+                <dd className="text-gold-deep">−{formatCenaGr(rabat)}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt className="text-muted">Dostawa — {metodaInfo(metodaDostawy).nazwa}</dt>
               <dd className="text-ink">{formatCenaGr(dostawa)}</dd>
             </div>
             <div className="flex justify-between border-t border-line/50 pt-2 text-base">
               <dt className="text-ink">Razem</dt>
-              <dd className="text-gold-deep">{formatCenaGr(suma + dostawa)}</dd>
+              <dd className="text-gold-deep">{formatCenaGr(razem)}</dd>
             </div>
           </dl>
+
+          <div className="mt-5 border-t border-line/50 pt-4">
+            {kod ? (
+              <p className="flex items-center justify-between text-sm text-ink">
+                <span>
+                  Kod <span className="text-gold-deep">{kod.kod}</span> zastosowany
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setKod(null);
+                    setKodWpisany("");
+                  }}
+                  className="text-xs text-muted underline hover:text-ink"
+                >
+                  Usuń
+                </button>
+              </p>
+            ) : (
+              <>
+                <label htmlFor="kod-rabatowy" className="mb-1 block text-sm text-muted">
+                  Kod rabatowy
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    id="kod-rabatowy"
+                    value={kodWpisany}
+                    onChange={(e) => {
+                      setKodWpisany(e.target.value);
+                      setBladKodu(null);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        zastosujKod();
+                      }
+                    }}
+                    autoComplete="off"
+                    className={
+                      "min-w-0 flex-1 rounded-lg border bg-paper px-3 py-2 text-sm uppercase text-ink outline-none focus:border-gold " +
+                      (bladKodu ? "border-red-400" : "border-line")
+                    }
+                  />
+                  <button
+                    type="button"
+                    onClick={zastosujKod}
+                    className="rounded-full border border-ink px-4 py-2 text-xs uppercase tracking-[0.15em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                  >
+                    Zastosuj
+                  </button>
+                </div>
+                {bladKodu && (
+                  <p className="mt-1 text-xs text-red-500">{bladKodu}</p>
+                )}
+              </>
+            )}
+          </div>
 
           <button
             type="submit"

@@ -10,6 +10,7 @@ export type DaneZamowienia = {
   pozycje: DanePozycji[];
   suma: number;
   kosztDostawy: number;
+  rabat?: { kod: string; procent: number; kwota: number };
   metodaDostawy: string; // np. "Paczkomat InPost" / "Kurier"
   punktKod?: string; // kod paczkomatu, jeśli dotyczy
   adres?: string; // adres dostawy, jeśli kurier
@@ -54,6 +55,9 @@ function ramka(tytul: string, tresc: string): string {
   </table></body></html>`;
 }
 
+const razem = (z: DaneZamowienia) =>
+  Math.round((z.suma - (z.rabat?.kwota ?? 0) + z.kosztDostawy) * 100) / 100;
+
 function tabelaPozycji(z: DaneZamowienia): string {
   const wiersze = z.pozycje
     .map(
@@ -64,8 +68,9 @@ function tabelaPozycji(z: DaneZamowienia): string {
   const dostawa = z.kosztDostawy === 0 ? "Gratis" : ZL(z.kosztDostawy);
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-top:1px solid #efe6d9;margin-top:8px;">
     ${wiersze}
+    ${z.rabat ? `<tr><td style="padding:6px 0;border-top:1px solid #efe6d9;color:#5a534b;">Rabat ${esc(z.rabat.kod)} (−${z.rabat.procent}%)</td><td style="padding:6px 0;border-top:1px solid #efe6d9;text-align:right;color:#a07c3a;">−${ZL(z.rabat.kwota)}</td></tr>` : ""}
     <tr><td style="padding:6px 0;border-top:1px solid #efe6d9;color:#5a534b;">Dostawa — ${z.metodaDostawy}</td><td style="padding:6px 0;border-top:1px solid #efe6d9;text-align:right;color:#2b2622;">${dostawa}</td></tr>
-    <tr><td style="padding:10px 0 0;color:#2b2622;font-size:16px;">Razem</td><td style="padding:10px 0 0;text-align:right;color:#a07c3a;font-size:16px;">${ZL(z.suma + z.kosztDostawy)}</td></tr>
+    <tr><td style="padding:10px 0 0;color:#2b2622;font-size:16px;">Razem</td><td style="padding:10px 0 0;text-align:right;color:#a07c3a;font-size:16px;">${ZL(razem(z))}</td></tr>
   </table>`;
 }
 
@@ -76,7 +81,7 @@ export function mailPotwierdzenieZamowienia(z: DaneZamowienia) {
     : z.adres
       ? `Adres dostawy: <strong>${esc(z.adres)}</strong>`
       : "";
-  const doZaplaty = ZL(z.suma + z.kosztDostawy);
+  const doZaplaty = ZL(razem(z));
   const platnosc = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:18px;background:#faf6f0;border:1px solid #efe6d9;border-radius:10px;">
     <tr><td style="padding:16px 18px;">
       <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#a08a6a;margin-bottom:8px;">Do zapłaty: ${doZaplaty}</div>
@@ -122,7 +127,7 @@ export function mailNoweZamowienieSklep(
      </table>
      ${tabelaPozycji(z)}`
   );
-  const tekst = `Nowe zamówienie ${z.numer}. Klient: ${z.imie} ${z.nazwisko}, ${z.email}, ${z.telefon}. Dostawa: ${z.metodaDostawy} — ${z.dokad}. Razem: ${ZL(z.suma + z.kosztDostawy)}.`;
+  const tekst = `Nowe zamówienie ${z.numer}. Klient: ${z.imie} ${z.nazwisko}, ${z.email}, ${z.telefon}. Dostawa: ${z.metodaDostawy} — ${z.dokad}. Razem: ${ZL(razem(z))}.`;
   return { temat: `Nowe zamówienie ${z.numer} — NAWIA`, html, tekst };
 }
 

@@ -2,6 +2,7 @@ import { wymagajSesji } from "@/lib/auth";
 import Link from "next/link";
 import { AdminShell } from "@/components/admin-shell";
 import {
+  doZaplaty,
   wszystkieZamowienia,
   type StatusZamowienia,
 } from "@/lib/orders";
@@ -61,7 +62,7 @@ export default async function ZamowieniaPage({
   const oczekuje = wszystkie.filter((z) => z.status === "nowe").length;
   const obrot = wszystkie
     .filter((z) => z.status !== "anulowane")
-    .reduce((s, z) => s + z.suma + z.kosztDostawy, 0);
+    .reduce((s, z) => s + doZaplaty(z), 0);
 
   return (
     <AdminShell tytul="Zamówienia">
@@ -126,10 +127,12 @@ export default async function ZamowieniaPage({
                   </div>
                   <div className="text-right">
                     <div className="text-lg text-gold-deep">
-                      {formatCenaGr(z.suma + z.kosztDostawy)}
+                      {formatCenaGr(doZaplaty(z))}
                     </div>
                     <div className="text-xs text-muted">
-                      produkty {formatCena(z.suma)} + dostawa{" "}
+                      produkty {formatCena(z.suma)}
+                      {z.rabat && ` − rabat ${z.rabat.kod} ${formatCenaGr(z.rabat.kwota)}`}
+                      {" "}+ dostawa{" "}
                       {z.kosztDostawy === 0 ? "gratis" : formatCenaGr(z.kosztDostawy)}
                     </div>
                   </div>

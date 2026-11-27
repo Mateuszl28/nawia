@@ -29,9 +29,15 @@ export type Zamowienie = {
   pozycje: DanePozycji[];
   suma: number; // wartość produktów (PLN)
   kosztDostawy: number; // PLN
+  rabat?: { kod: string; procent: number; kwota: number }; // kwota w PLN, odjęta od produktów
   furgonetka?: { packageId?: string; tracking?: string };
   notatka?: string; // wewnętrzna notatka sprzedawcy (nie widoczna dla klienta)
 };
+
+/** Kwota do zapłaty: produkty − rabat + dostawa. */
+export function doZaplaty(z: Pick<Zamowienie, "suma" | "kosztDostawy" | "rabat">): number {
+  return Math.round((z.suma - (z.rabat?.kwota ?? 0) + z.kosztDostawy) * 100) / 100;
+}
 
 async function czytaj(): Promise<Zamowienie[]> {
   try {

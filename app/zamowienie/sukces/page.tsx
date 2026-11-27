@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
 import { PLATNOSC, SITE_EMAIL } from "@/lib/site";
 import { formatCenaGr } from "@/lib/products";
-import { zamowieniePoNumerze } from "@/lib/orders";
+import { doZaplaty as kwotaZamowienia, zamowieniePoNumerze } from "@/lib/orders";
 
 export const metadata = { title: "Dziękujemy za zamówienie — NAWIA" };
 
@@ -21,9 +21,9 @@ export default async function SukcesPage({
   const zgodne =
     z != null &&
     kwota != null &&
-    Math.abs(z.suma + z.kosztDostawy - Number(kwota)) < 0.005;
+    Math.abs(kwotaZamowienia(z) - Number(kwota)) < 0.005;
   const nr = zgodne ? z.numer : undefined;
-  const doZaplaty = zgodne ? z.suma + z.kosztDostawy : null;
+  const doZaplaty = zgodne ? kwotaZamowienia(z) : null;
 
   return (
     <div className="mx-auto max-w-xl px-5 py-28 text-center">

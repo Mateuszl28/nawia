@@ -8,11 +8,13 @@ import {
 import {
   dodajZamowienie,
   aktualizujStatus,
+  doZaplaty,
   nowyNumer,
   type Zamowienie,
 } from "@/lib/orders";
 import { nadaniaWlaczone, utworzPrzesylke } from "@/lib/furgonetka-nadanie";
 import { wyslijMail } from "@/lib/mail";
+import { kwotaRabatu, sprawdzKod } from "@/lib/rabaty";
 import { SKLEP_EMAIL } from "@/lib/site";
 import {
   mailPotwierdzenieZamowienia,
@@ -28,6 +30,7 @@ type Wejscie = {
   metodaDostawy?: string;
   paczkomat?: string;
   paczkomatNazwa?: string;
+  kodRabatowy?: string;
   ulica?: string;
   kod?: string;
   miasto?: string;
@@ -114,6 +117,21 @@ export async function POST(req: Request) {
 
   const suma = pozycje.reduce((s, p) => s + p.cena * p.ilosc, 0);
   const koszt = kosztDostawy(metodaDostawy);
+
+  // Kod rabatowy sprawdzany po stronie serwera (data + kod). Zły lub
+  // wygasły kod blokuje zamówienie, zamiast cicho naliczyć pełną cenę.
+  let rabat: Zamowienie["rabat"];
+  const wpisanyKod = przytnij(typeof dane.kodRabatowy === "string" ? dane.kodRabatowy : "");
+  if (wpisanyKod) {
+    const w = sprawdzKod(wpisanyKod);
+    if (!w.ok) return NextResponse.json({ blad: w.blad }, { status: 400 });
+    rabat = {
+      kod: w.kod.kod,
+      procent: w.kod.procent,
+      kwota: kwotaRabatu(suma, w.kod.procent),
+    };
+  }
+
   const numer = nowyNumer();
 
   const zamowienie: Zamowienie = {
@@ -131,6 +149,7 @@ export async function POST(req: Request) {
     pozycje,
     suma,
     kosztDostawy: koszt,
+    ...(rabat ? { rabat } : {}),
   };
 
   await dodajZamowienie(zamowienie);
@@ -160,6 +179,7 @@ export async function POST(req: Request) {
     pozycje,
     suma,
     kosztDostawy: koszt,
+    rabat,
     metodaDostawy: zamowienie.dostawa.nazwa,
     punktKod: zamowienie.dostawa.punktKod,
     adres: adresDostawy,
@@ -173,6 +193,7 @@ export async function POST(req: Request) {
     pozycje,
     suma,
     kosztDostawy: koszt,
+    rabat,
     metodaDostawy: zamowienie.dostawa.nazwa,
     dokad: paczkomatem
       ? `${zamowienie.dostawa.punktNazwa ?? ""} (${zamowienie.dostawa.punktKod ?? ""})`.trim()
@@ -201,7 +222,7 @@ export async function POST(req: Request) {
   // `mail` mówi stronie sukcesu, czy wolno jej obiecać potwierdzenie w skrzynce.
   return NextResponse.json({
     numer,
-    kwota: suma + koszt,
+    kwota: doZaplaty(zamowienie),
     mail: klient.status === "fulfilled",
   });
 }

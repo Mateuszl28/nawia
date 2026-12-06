@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/contact-form";
 import { metaSpolecznosciowe } from "@/lib/site";
 
 const OPIS =
-  "Skontaktuj się z NAWIA — napisz do nas w sprawie zamówienia, zwrotu lub biżuterii na zamówienie. E-mail, telefon i formularz kontaktowy.";
+  "Skontaktuj się z NAWIA — napisz do mnie w sprawie zamówienia, zwrotu lub biżuterii na zamówienie. E-mail, telefon i formularz kontaktowy.";
 
 export const metadata: Metadata = {
   title: "Kontakt",
@@ -28,11 +28,11 @@ export default function KontaktPage() {
           <BrandLogo priority className="h-auto w-48 max-w-full sm:w-56" />
           <p className="eyebrow mt-4">Kontakt</p>
           <h1 className="mt-3 text-[2rem] leading-tight text-ink sm:text-4xl">
-            Napisz do nas
+            Napisz do mnie
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted">
             Masz pytanie o zamówienie, zwrot albo marzy Ci się egzemplarz na
-            zamówienie? Chętnie pomożemy — odpisujemy zwykle w ciągu jednego
+            zamówienie? Chętnie pomogę — odpisuję zwykle w ciągu jednego
             dnia roboczego.
           </p>
         </div>
@@ -65,7 +65,7 @@ export default function KontaktPage() {
           </ul>
           <p className="mt-6 text-sm leading-relaxed text-muted">
             Każdy egzemplarz NAWIA powstaje ręcznie w małej pracowni — jeśli
-            szukasz czegoś wyjątkowego, napisz, a wspólnie dobierzemy kamień i
+            szukasz czegoś wyjątkowego, napisz, a razem dobierzemy kamień i
             formę.
           </p>
         </div>

@@ -46,7 +46,7 @@ function ramka(tytul: string, tresc: string): string {
           ${tresc}
         </td></tr>
         <tr><td style="padding:18px 32px;background:#faf6f0;border-top:1px solid #efe6d9;text-align:center;color:#8a8178;font-size:12px;line-height:1.7;">
-          To wiadomość automatyczna — prosimy na nią nie odpowiadać.<br>
+          To wiadomość automatyczna — proszę na nią nie odpowiadać.<br>
           W sprawach zamówienia: <a href="mailto:kontakt@nawiabizuteria.pl" style="color:#a07c3a;">kontakt@nawiabizuteria.pl</a><br>
           <span style="color:#b8ae9a;">nawiabizuteria.pl</span>
         </td></tr>
@@ -92,17 +92,17 @@ export function mailPotwierdzenieZamowienia(z: DaneZamowienia) {
         BLIK na telefon: <strong style="color:#2b2622;">${PLATNOSC.blikTelefon}</strong><br>
         Tytuł przelewu: <strong>${z.numer}</strong>
       </div>
-      <div style="font-size:12px;color:#8a8178;margin-top:10px;">Po zaksięgowaniu wpłaty nadamy przesyłkę i wyślemy Ci powiadomienie.</div>
+      <div style="font-size:12px;color:#8a8178;margin-top:10px;">Po zaksięgowaniu wpłaty nadam przesyłkę i wyślę Ci powiadomienie.</div>
     </td></tr>
   </table>`;
   const html = ramka(
-    "Dziękujemy za zamówienie",
-    `<p style="font-size:14px;line-height:1.7;color:#5a534b;margin:0 0 12px;">Cześć ${esc(z.imie)}, przyjęliśmy Twoje zamówienie <strong>${z.numer}</strong>. Aby ruszyć z realizacją, prosimy o opłacenie zamówienia.</p>
+    "Dziękuję za zamówienie",
+    `<p style="font-size:14px;line-height:1.7;color:#5a534b;margin:0 0 12px;">Cześć ${esc(z.imie)}, przyjęłam Twoje zamówienie <strong>${z.numer}</strong>. Aby ruszyć z realizacją, proszę o opłacenie zamówienia.</p>
      ${dokad ? `<p style="font-size:14px;color:#5a534b;margin:0 0 12px;">${dokad}</p>` : ""}
      ${tabelaPozycji(z)}
      ${platnosc}`
   );
-  const tekst = `Dziękujemy za zamówienie ${z.numer}. Do zapłaty: ${doZaplaty}. Przelew na konto ${PLATNOSC.konto} (${PLATNOSC.odbiorca}) lub BLIK na telefon ${PLATNOSC.blikTelefon}. Tytuł: ${z.numer}.`;
+  const tekst = `Dziękuję za zamówienie ${z.numer}. Do zapłaty: ${doZaplaty}. Przelew na konto ${PLATNOSC.konto} (${PLATNOSC.odbiorca}) lub BLIK na telefon ${PLATNOSC.blikTelefon}. Tytuł: ${z.numer}.`;
   return { temat: `Potwierdzenie zamówienia ${z.numer} — NAWIA`, html, tekst };
 }
 
@@ -148,7 +148,7 @@ export function mailPrzesylkaNadana(
     "Twoja przesyłka została nadana",
     `<p style="font-size:14px;line-height:1.7;color:#5a534b;margin:0 0 12px;">Cześć ${esc(z.imie)}, Twoje zamówienie <strong>${z.numer}</strong> zostało nadane i jest już w drodze.</p>
      ${tracking}
-     <p style="font-size:13px;color:#8a8178;margin:12px 0 0;">O kolejnych statusach przesyłki będziemy Cię informować.</p>`
+     <p style="font-size:13px;color:#8a8178;margin:12px 0 0;">O kolejnych statusach przesyłki będę Cię informować.</p>`
   );
   const tekst = `Zamówienie ${z.numer} zostało nadane.${sledzenie?.numer ? " Nr śledzenia: " + sledzenie.numer : ""}`;
   return { temat: `Przesyłka nadana — zamówienie ${z.numer}`, html, tekst };

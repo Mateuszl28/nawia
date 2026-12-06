@@ -4,7 +4,7 @@ import { PLATNOSC, SITE_EMAIL } from "@/lib/site";
 import { formatCenaGr } from "@/lib/products";
 import { doZaplaty as kwotaZamowienia, zamowieniePoNumerze } from "@/lib/orders";
 
-export const metadata = { title: "Dziękujemy za zamówienie — NAWIA" };
+export const metadata = { title: "Dziękuję za zamówienie — NAWIA" };
 
 export default async function SukcesPage({
   searchParams,
@@ -29,13 +29,13 @@ export default async function SukcesPage({
     <div className="mx-auto max-w-xl px-5 py-28 text-center">
       <BrandLogo priority className="mx-auto h-20 w-auto" />
       <p className="eyebrow mt-8">Zamówienie przyjęte</p>
-      <h1 className="mt-4 text-4xl text-ink">Dziękujemy!</h1>
+      <h1 className="mt-4 text-4xl text-ink">Dziękuję!</h1>
       <p className="mt-6 leading-relaxed text-muted">
         Twoje zamówienie zostało przyjęte.{" "}
         {mailWyslany
-          ? "Potwierdzenie z danymi do płatności wysłaliśmy na podany adres e-mail (sprawdź też folder SPAM)."
+          ? "Potwierdzenie z danymi do płatności wysłałam na podany adres e-mail (sprawdź też folder SPAM)."
           : "Zapisz numer zamówienia i dane do płatności poniżej — będą potrzebne do przelewu."}{" "}
-        Po zaksięgowaniu wpłaty nadamy przesyłkę. W razie pytań napisz na{" "}
+        Po zaksięgowaniu wpłaty nadam przesyłkę. W razie pytań napisz na{" "}
         <a href={`mailto:${SITE_EMAIL}`} className="text-gold-deep hover:underline">
           {SITE_EMAIL}
         </a>

@@ -47,7 +47,7 @@ export function LegalShell({
 
       <footer className="mx-auto max-w-3xl border-t border-line/50 px-5 pb-16 pt-10 text-center">
         <p className="text-sm leading-relaxed text-muted">
-          Masz pytania? Napisz do nas —{" "}
+          Masz pytania? Napisz do mnie —{" "}
           <a
             href="mailto:kontakt@nawiabizuteria.pl"
             className="text-gold-deep underline-offset-4 hover:underline"

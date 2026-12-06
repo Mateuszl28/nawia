@@ -64,7 +64,7 @@ export function ContactForm() {
           onChange={(e) => setTresc(e.target.value)}
           required
           rows={5}
-          placeholder="W czym możemy pomóc?"
+          placeholder="W czym mogę pomóc?"
           className={`${pole} resize-y`}
         />
       </div>

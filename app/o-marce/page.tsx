@@ -86,7 +86,7 @@ export default function OMarcePage() {
 
         {/* Materiały */}
         <p className="mt-12 text-center text-sm leading-relaxed text-muted">
-          Tworzymy ze stali chirurgicznej i naturalnych kamieni — materiałów
+          Tworzę ze stali chirurgicznej i naturalnych kamieni — materiałów
           trwałych, hipoalergicznych i przyjaznych skórze.
         </p>
 

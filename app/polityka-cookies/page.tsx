@@ -3,7 +3,7 @@ import { LegalShell, LegalSection, LegalList } from "@/components/legal";
 import { metaSpolecznosciowe } from "@/lib/site";
 
 const OPIS =
-  "Polityka cookies sklepu NAWIA — jakie pliki cookies wykorzystujemy i jak nimi zarządzać.";
+  "Polityka cookies sklepu NAWIA — jakie pliki cookies wykorzystuję i jak nimi zarządzać.";
 
 export const metadata: Metadata = {
   title: "Polityka cookies",

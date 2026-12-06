@@ -27,9 +27,9 @@ const WSTEPY_KATEGORII: Record<Kategoria, string> = {
   naszyjniki:
     "Ręcznie tworzone naszyjniki z kamieniami naturalnymi, inspirowane księżycem, słońcem i słowiańską symboliką. W kolekcji znajdziesz zawieszki z księżycem i słońcem, lunule, kwiat lotosu i rozgwiazdę, a także chokery z hematytem. Każdy naszyjnik łączy kamienie o różnym znaczeniu — od kamienia księżycowego i labradorytu, przez turmalin, rodochrozyt i amazonit, po akwamaryn, szmaragd i granat — tak, by stał się osobistym talizmanem.",
   bransoletki:
-    "Bransoletki z kamieni naturalnych na co dzień i na prezent. Bransoletki zodiakalne przygotowaliśmy dla każdego z dwunastu znaków zodiaku. Bransoletka przyjaźni z lapis lazuli, kwarcem różowym i ametystem jest dostępna pojedynczo lub w zestawie dla dwóch osób. Dla mężczyzn mamy bransoletki z tygrysim okiem, czarnym agatem oraz turmalinem z lawą wulkaniczną, a w kolekcji słowiańskiej — chryzokolę, rodonit i bursztyn z hematytem.",
+    "Bransoletki z kamieni naturalnych na co dzień i na prezent. Bransoletki zodiakalne przygotowałam dla każdego z dwunastu znaków zodiaku. Bransoletka przyjaźni z lapis lazuli, kwarcem różowym i ametystem jest dostępna pojedynczo lub w zestawie dla dwóch osób. Dla mężczyzn mam bransoletki z tygrysim okiem, czarnym agatem oraz turmalinem z lawą wulkaniczną, a w kolekcji słowiańskiej — chryzokolę, rodonit i bursztyn z hematytem.",
   akcesoria:
-    "Zawieszki do telefonu z kamieni naturalnych — mały talizman, który masz zawsze przy sobie. Łączymy ametyst z jaspisem cesarskim, agat mszysty z turkusem afrykańskim, jaspis dalmatyński z turmalinem oraz rodonit. To ręcznie tworzony dodatek w tym samym duchu co biżuteria NAWIA i pomysł na niewielki prezent.",
+    "Zawieszki do telefonu z kamieni naturalnych — mały talizman, który masz zawsze przy sobie. Łączę ametyst z jaspisem cesarskim, agat mszysty z turkusem afrykańskim, jaspis dalmatyński z turmalinem oraz rodonit. To ręcznie tworzony dodatek w tym samym duchu co biżuteria NAWIA i pomysł na niewielki prezent.",
 };
 
 export async function generateMetadata({

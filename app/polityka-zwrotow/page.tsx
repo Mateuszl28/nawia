@@ -173,7 +173,7 @@ export default function PolitykaZwrotowPage() {
 
       <LegalSection nr={8} tytul="Zgłoszenie reklamacji">
         <p>
-          W celu sprawnego rozpatrzenia reklamacji prosimy w pierwszej
+          W celu sprawnego rozpatrzenia reklamacji proszę w pierwszej
           kolejności o kontakt pod adresem:
         </p>
         <p>
